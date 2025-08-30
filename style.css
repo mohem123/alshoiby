@@ -1,0 +1,113 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000011;
+  font-family: 'Segoe UI', sans-serif;
+  overflow: hidden;
+  position: relative;
+}
+
+/* خلفية متدرجة زرقاء داكنة */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at center, #001122 0%, #000011 70%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.container {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+
+.glow-circle {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: url('my photo.jpg') no-repeat center center; /* ✅ تأكد من اسم الصورة */
+  background-size: cover;
+  margin: 0 auto 30px;
+  border: 4px solid #00a2ff;
+  box-shadow: 
+    0 0 30px rgba(0, 162, 255, 0.6),
+    0 0 60px rgba(0, 162, 255, 0.4),
+    0 0 100px rgba(0, 162, 255, 0.2);
+  animation: pulse 2s infinite alternate;
+  transition: transform 0.3s ease;
+}
+
+.glow-circle:hover {
+  transform: scale(1.08);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 
+      0 0 30px rgba(0, 162, 255, 0.6),
+      0 0 60px rgba(0, 162, 255, 0.4);
+  }
+  100% {
+    box-shadow: 
+      0 0 40px rgba(0, 162, 255, 0.8),
+      0 0 80px rgba(0, 162, 255, 0.6),
+      0 0 120px rgba(0, 162, 255, 0.3);
+  }
+}
+
+.username {
+  color: #ffffff;
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-shadow: 0 0 10px rgba(0, 162, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.username:hover {
+  color: #00a2ff;
+  transform: scale(1.1);
+  text-shadow: 0 0 15px rgba(0, 162, 255, 1);
+}
+
+/* أيقونة إنستجرام */
+.instagram-icon {
+  position: absolute;
+  font-size: 16px;
+  color: rgba(100, 200, 255, 0.6);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: float 15s infinite linear;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.7;
+  }
+  90% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-100px) translateX(100px);
+    opacity: 0;
+  }
+}
